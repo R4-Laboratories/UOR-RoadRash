@@ -1,0 +1,10 @@
+import {readFileSync as read, writeFileSync as write, rmSync} from 'node:fs';
+const p = 'prism/';
+const update = (file, f) => write(p+file, f(read(p+file,'utf8')));
+for (const name of ['lexlean.toml','lean-toolchain']) update('app/'+name,s=>s.replaceAll('4.32.1','4.32.2'));
+const modules = ['RoadRashProofs.inv001Holds','RoadRashProofs.inv002Holds','Architecture.architectureDescriptionHolds','Quality.qualityModelHolds','Security.strideEnumerated','Compliance.everyObligationEvidenced'];
+let i=0;
+update('model/ids.toml', s=>s.replace('spec = "template/1"', 'spec = "template/2"').replace(/^statement = .+$/gm,row=>row+'\ntheorems = ["'+modules[i++]+'"]'));
+if (i!==modules.length) throw Error('DevRel claim register changed');
+for (const f of ['app/src/App.lex.tex','features/suites/app.feature']) rmSync(p+f,{force:true});
+update('prism.toml', s=>s.replace('name = "prism"','name = "uor-roadrash"').replace('A Prism application, started from the canonical template.','Multiplayer arcade motorcycle racing with Verdant.'));

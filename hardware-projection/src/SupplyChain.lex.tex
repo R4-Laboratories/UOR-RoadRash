@@ -1,0 +1,40 @@
+\begin{lexlean}{SupplyChain}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{uorust.titles@1.0.0}
+\title{Locked supply chain}
+\begin{semanticmodule}
+structure{
+  name: LockedPackage,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: name, type: String},
+    {name: version, type: String},
+    {name: source, type: String},
+    {name: checksum, type: String}
+  ]
+}
+
+definition{
+  name: packageRoadrashHardware100,
+  parameters: [],
+  result: LockedPackage,
+  body: (record LockedPackage {name := "roadrash-hardware", version := "1.0.0", source := "", checksum := ""})
+}
+
+definition{
+  name: packageVramRepresentation010,
+  parameters: [],
+  result: LockedPackage,
+  body: (record LockedPackage {name := "vram_representation", version := "0.1.0", source := "", checksum := ""})
+}
+
+definition{
+  name: packageVtensorLayout010,
+  parameters: [],
+  result: LockedPackage,
+  body: (record LockedPackage {name := "vtensor_layout", version := "0.1.0", source := "", checksum := ""})
+}
+\end{semanticmodule}
+\end{lexlean}

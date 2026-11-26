@@ -1,0 +1,117 @@
+{
+  "schema": "prism/prompt/1",
+  "goal": "Decide the state of a rider on each authoritative race tick.",
+  "pattern": "decisionTable",
+  "license": "MIT",
+  "app": {
+    "name": "road-rash",
+    "title": "UOR-RoadRash",
+    "purpose": "Resolve a rider crossing the line, exhausting bike integrity, or staying on course.",
+    "fields": [
+      {
+        "name": "line",
+        "kind": "choice",
+        "values": [
+          "open",
+          "crossed"
+        ],
+        "means": "Finish gate observation"
+      },
+      {
+        "name": "bike",
+        "kind": "choice",
+        "values": [
+          "intact",
+          "wrecked"
+        ],
+        "means": "Bike integrity observation"
+      }
+    ],
+    "outcomes": [
+      "race",
+      "recover",
+      "finish"
+    ],
+    "meanings": {
+      "race": "Stay in the race",
+      "recover": "Dismount and recover",
+      "finish": "Record the finishing order"
+    },
+    "rules": [
+      {
+        "when": [
+          {
+            "field": "line",
+            "op": "is",
+            "value": "crossed"
+          }
+        ],
+        "then": "finish",
+        "why": "The finish gate takes precedence."
+      },
+      {
+        "when": [
+          {
+            "field": "bike",
+            "op": "is",
+            "value": "wrecked"
+          }
+        ],
+        "then": "recover",
+        "why": "A wrecked bike needs recovery."
+      }
+    ],
+    "otherwise": "race",
+    "otherwiseWhy": "An intact bike continues on the open road.",
+    "properties": [
+      {
+        "kind": "always",
+        "when": [
+          {
+            "field": "line",
+            "op": "is",
+            "value": "crossed"
+          }
+        ],
+        "then": "finish",
+        "why": "Every crossing finishes the rider."
+      },
+      {
+        "kind": "always",
+        "when": [
+          {
+            "field": "line",
+            "op": "is",
+            "value": "open"
+          },
+          {
+            "field": "bike",
+            "op": "is",
+            "value": "wrecked"
+          }
+        ],
+        "then": "recover",
+        "why": "A wreck before the finish always triggers recovery."
+      }
+    ],
+    "examples": [
+      {
+        "request": "open intact",
+        "response": "race"
+      },
+      {
+        "request": "open wrecked",
+        "response": "recover"
+      },
+      {
+        "request": "crossed intact",
+        "response": "finish"
+      },
+      {
+        "request": "crossed wrecked",
+        "response": "finish"
+      }
+    ]
+  },
+  "repository": "R4-Laboratories/UOR-RoadRash"
+}

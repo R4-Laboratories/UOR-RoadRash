@@ -1,0 +1,119 @@
+# frontier.toml: what uorust did not admit or lift, each with a typed reason.
+# A refusal is an open claim: the router proposed it and admission would
+# not decide it. A residue row is a pure function outside the lift's floor.
+# An effect row is the I/O shell: a function that performs an operating-system
+# effect (file system, process, environment, network), or calls one that does;
+# the security facet records each effect as a capability of its crate.
+# A foreign row is a function whose parameter or result is a type of a registry
+# dependency (syn, toml, serde_json, ...) that has no LexLean model.
+# A lifted row names the definition a function lifted to and, where that
+# definition parts from the Rust function, its divergence. Every function of
+# product code has exactly one residue, foreign, effect or lifted row, keyed
+# by the κ of its question (crate path and tokens): a lifted κ never turns
+# unlifted in a later projection.
+# The work queue comes first: [admission] counts the refusals and each
+# [[reason]] row the refusals of one reason; [lift] counts the functions by
+# table and each [[construct]] row the functions one cause and detail stops.
+# Both queues are ranked, what stops the most first.
+
+spec = "uorust/frontier/1"
+
+[admission]
+refusals = 7
+
+[[reason]]
+reason = "undefined-slot"
+route = "UR-R29"
+refusals = 4
+
+[[reason]]
+reason = "advisories-unconsulted"
+route = "UR-R21"
+refusals = 1
+
+[[reason]]
+reason = "feature-without-acceptance"
+route = "UR-R10"
+refusals = 1
+
+[[reason]]
+reason = "no-msrv"
+route = "UR-R24"
+refusals = 1
+
+[lift]
+functions = 2
+lifted = 0
+residue = 2
+foreign = 0
+effect = 0
+
+[[construct]]
+construct = "integer operator * wraps or panics depending on the build profile"
+cause = "arithmetic"
+functions = 2
+
+[[refusal]]
+status = "open"
+reason = "feature-without-acceptance"
+route = "UR-R10"
+span = "hardware/src/lib.rs:4"
+detail = "Interface::featureRoadrashHardware has interface calls but no test, doctest or example exercises them"
+
+[[refusal]]
+status = "open"
+reason = "no-msrv"
+route = "UR-R24"
+span = "hardware/Cargo.toml"
+detail = "the package declares no rust-version"
+
+[[refusal]]
+status = "open"
+reason = "advisories-unconsulted"
+route = "UR-R21"
+span = "Cargo.lock"
+detail = "no RustSec advisory database was given (--advisories), so no locked package was checked against advisories"
+
+[[refusal]]
+status = "open"
+reason = "undefined-slot"
+route = "UR-R29"
+span = "roadrash-hardware/Cargo.toml"
+detail = "the library profile's acceptanceRoots is undefined: the crate yields no acceptanceRoots"
+
+[[refusal]]
+status = "open"
+reason = "undefined-slot"
+route = "UR-R29"
+span = "roadrash-hardware/Cargo.toml"
+detail = "the library profile's exportRoots is undefined: the crate yields no exportRoots"
+
+[[refusal]]
+status = "open"
+reason = "undefined-slot"
+route = "UR-R29"
+span = "roadrash-hardware/Cargo.toml"
+detail = "the library profile's homepage is undefined: Cargo declares no homepage and no rule infers one"
+
+[[refusal]]
+status = "open"
+reason = "undefined-slot"
+route = "UR-R29"
+span = "roadrash-hardware/Cargo.toml"
+detail = "the library profile's repository is undefined: Cargo declares no repository and no rule infers one"
+
+[[residue]]
+status = "open"
+kappa = "9ce16237642393253989868947e3b1cd3aea9e9be8b064c826e90944d2639120"
+function = "roadrash_hardware::color_page"
+span = "hardware/src/lib.rs:16"
+reason = "arithmetic"
+detail = "integer operator * wraps or panics depending on the build profile"
+
+[[residue]]
+status = "open"
+kappa = "6996697cc615b04e93f552805613065f3805c08c1d877357ecab1523b9f3c854"
+function = "roadrash_hardware::color_span"
+span = "hardware/src/lib.rs:4"
+reason = "arithmetic"
+detail = "integer operator * wraps or panics depending on the build profile"

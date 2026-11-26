@@ -1,0 +1,8 @@
+node_modules/
+target/
+dist/
+.prism/
+*.log
+playwright-report/
+# The release tool fills the portable authored view from the same Vite output as Pages.
+prism/app/view/

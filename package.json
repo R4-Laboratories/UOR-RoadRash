@@ -1,0 +1,26 @@
+{
+  "name": "uor-roadrash",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Multiplayer arcade road racing on Verdant and Prism",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "node scripts/build.mjs",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "prism:verify": "prism-code verify app.holo",
+    "prism:play": "node scripts/play-prism.mjs"
+  },
+  "dependencies": {
+    "prism-code": "0.11.5",
+    "peerjs": "1.5.5",
+    "peer": "1.0.2",
+    "express": "4.22.3"
+  },
+  "devDependencies": {
+    "vite": "7.2.2",
+    "playwright": "1.56.1"
+  }
+}

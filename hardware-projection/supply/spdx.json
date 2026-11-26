@@ -1,0 +1,39 @@
+{
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "creationInfo": {
+    "created": "2026-11-26T00:00:00Z",
+    "creators": [
+      "Tool: uorust"
+    ]
+  },
+  "dataLicense": "CC0-1.0",
+  "documentNamespace": "https://uor.foundation/spdx/UOR-RoadRash/8dc9c9a8a7de8d3b6137f763abdf1b2b2fde2a7c71c0ad9258d973dfad7caf19",
+  "name": "UOR-RoadRash",
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-Package-roadrash-hardware-1.0.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "name": "roadrash-hardware",
+      "versionInfo": "1.0.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-vram-representation-0.1.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "name": "vram_representation",
+      "versionInfo": "0.1.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-vtensor-layout-0.1.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "name": "vtensor_layout",
+      "versionInfo": "0.1.0"
+    }
+  ],
+  "spdxVersion": "SPDX-2.3"
+}

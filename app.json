@@ -1,0 +1,12 @@
+{
+  "name": "UOR-RoadRash",
+  "shortName": "UOR-RoadRash",
+  "live": "https://r4-laboratories.github.io/UOR-RoadRash/",
+  "repository": "https://github.com/R4-Laboratories/UOR-RoadRash",
+  "purpose": "Play an eight-rider motorcycle combat race solo or in an invitation room. The game prism carries its Verdant presentation, virtual hardware and race decision model.",
+  "inputLabel": "Finish gate and bike condition",
+  "placeholder": "open intact",
+  "submitLabel": "Resolve rider",
+  "outputLabel": "Rider state",
+  "answers": {"positive":["race","finish"],"negative":["recover"],"refusal":"invalid"}
+}

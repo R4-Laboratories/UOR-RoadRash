@@ -1,0 +1,120 @@
+\begin{lexlean}{Design}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{prism.arch@1.0.0}
+\importmodule{Foundation.Arch}
+\title{design view}
+\begin{semanticmodule}
+definition{
+  name: processRoadrashHardwareColorSpan,
+  parameters: [],
+  result: Foundation.Arch::SystemProcess,
+  body: (record Foundation.Arch::SystemProcess {owner := "Architecture::componentLibRoadrashHardware"})
+}
+
+definition{
+  name: processRoadrashHardwareColorPage,
+  parameters: [],
+  result: Foundation.Arch::SystemProcess,
+  body: (record Foundation.Arch::SystemProcess {owner := "Architecture::componentLibRoadrashHardware"})
+}
+
+definition{
+  name: umlComponents,
+  parameters: [],
+  result: Foundation.Arch::DesignView,
+  body: (record Foundation.Arch::DesignView {title := "Components and dependencies", viewpoint := "Architecture::viewpointMaintenance", diagram := (ctor Foundation.Arch::DesignDiagram.umlComponent)})
+}
+
+definition{
+  name: umlLibRoadrashHardware,
+  parameters: [],
+  result: Foundation.Arch::UmlComponent,
+  body: (record Foundation.Arch::UmlComponent {view := "Design::umlComponents", component := "Architecture::componentLibRoadrashHardware"})
+}
+
+definition{
+  name: opmLibRoadrashHardware,
+  parameters: [],
+  result: Foundation.Arch::DesignView,
+  body: (record Foundation.Arch::DesignView {title := "roadrash_hardware processes", viewpoint := "Architecture::viewpointMaintenance", diagram := (ctor Foundation.Arch::DesignDiagram.opmObjectProcess)})
+}
+
+definition{
+  name: opmLibRoadrashHardwareObject,
+  parameters: [],
+  result: Foundation.Arch::OpmThing,
+  body: (record Foundation.Arch::OpmThing {view := "Design::opmLibRoadrashHardware", kind := (ctor Foundation.Arch::OpmThingKind.object), subject := "Architecture::componentLibRoadrashHardware"})
+}
+
+definition{
+  name: opmLibRoadrashHardwareThingRoadrashHardwareColorSpan,
+  parameters: [],
+  result: Foundation.Arch::OpmThing,
+  body: (record Foundation.Arch::OpmThing {view := "Design::opmLibRoadrashHardware", kind := (ctor Foundation.Arch::OpmThingKind.process), subject := "Design::processRoadrashHardwareColorSpan"})
+}
+
+definition{
+  name: opmLibRoadrashHardwareInstrumentRoadrashHardwareColorSpan,
+  parameters: [],
+  result: Foundation.Arch::OpmLink,
+  body: (record Foundation.Arch::OpmLink {view := "Design::opmLibRoadrashHardware", kind := (ctor Foundation.Arch::OpmLinkKind.instrument), source := "Architecture::componentLibRoadrashHardware", target := "Design::processRoadrashHardwareColorSpan"})
+}
+
+definition{
+  name: opmLibRoadrashHardwareThingRoadrashHardwareColorPage,
+  parameters: [],
+  result: Foundation.Arch::OpmThing,
+  body: (record Foundation.Arch::OpmThing {view := "Design::opmLibRoadrashHardware", kind := (ctor Foundation.Arch::OpmThingKind.process), subject := "Design::processRoadrashHardwareColorPage"})
+}
+
+definition{
+  name: opmLibRoadrashHardwareInstrumentRoadrashHardwareColorPage,
+  parameters: [],
+  result: Foundation.Arch::OpmLink,
+  body: (record Foundation.Arch::OpmLink {view := "Design::opmLibRoadrashHardware", kind := (ctor Foundation.Arch::OpmLinkKind.instrument), source := "Architecture::componentLibRoadrashHardware", target := "Design::processRoadrashHardwareColorPage"})
+}
+
+definition{
+  name: opmModuleLibRoadrashHardware,
+  parameters: [],
+  result: Foundation.Arch::DesignView,
+  body: (record Foundation.Arch::DesignView {title := "roadrash_hardware processes", viewpoint := "Architecture::viewpointMaintenance", diagram := (ctor Foundation.Arch::DesignDiagram.opmObjectProcess)})
+}
+
+definition{
+  name: opmModuleLibRoadrashHardwareObject,
+  parameters: [],
+  result: Foundation.Arch::OpmThing,
+  body: (record Foundation.Arch::OpmThing {view := "Design::opmModuleLibRoadrashHardware", kind := (ctor Foundation.Arch::OpmThingKind.object), subject := "Architecture::componentLibRoadrashHardware"})
+}
+
+definition{
+  name: opmModuleLibRoadrashHardwareThingRoadrashHardwareColorSpan,
+  parameters: [],
+  result: Foundation.Arch::OpmThing,
+  body: (record Foundation.Arch::OpmThing {view := "Design::opmModuleLibRoadrashHardware", kind := (ctor Foundation.Arch::OpmThingKind.process), subject := "Design::processRoadrashHardwareColorSpan"})
+}
+
+definition{
+  name: opmModuleLibRoadrashHardwareInstrumentRoadrashHardwareColorSpan,
+  parameters: [],
+  result: Foundation.Arch::OpmLink,
+  body: (record Foundation.Arch::OpmLink {view := "Design::opmModuleLibRoadrashHardware", kind := (ctor Foundation.Arch::OpmLinkKind.instrument), source := "Architecture::componentLibRoadrashHardware", target := "Design::processRoadrashHardwareColorSpan"})
+}
+
+definition{
+  name: opmModuleLibRoadrashHardwareThingRoadrashHardwareColorPage,
+  parameters: [],
+  result: Foundation.Arch::OpmThing,
+  body: (record Foundation.Arch::OpmThing {view := "Design::opmModuleLibRoadrashHardware", kind := (ctor Foundation.Arch::OpmThingKind.process), subject := "Design::processRoadrashHardwareColorPage"})
+}
+
+definition{
+  name: opmModuleLibRoadrashHardwareInstrumentRoadrashHardwareColorPage,
+  parameters: [],
+  result: Foundation.Arch::OpmLink,
+  body: (record Foundation.Arch::OpmLink {view := "Design::opmModuleLibRoadrashHardware", kind := (ctor Foundation.Arch::OpmLinkKind.instrument), source := "Architecture::componentLibRoadrashHardware", target := "Design::processRoadrashHardwareColorPage"})
+}
+\end{semanticmodule}
+\end{lexlean}

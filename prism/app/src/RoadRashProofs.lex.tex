@@ -1,0 +1,66 @@
+\begin{lexlean}{RoadRashProofs}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{prism.arch@1.0.0}
+\importmodule{RoadRash}
+\title{Text application model}
+\begin{semanticmodule}
+definition{
+  name: breaksInv001,
+  parameters: [request : RoadRash::Request],
+  result: Bool,
+  body: (((((project request line) <? 2) && ((project request bike) <? 2)) && ((project request line) =? (RoadRash::lineCrossed))) && (not ((RoadRash::judge request) =? (RoadRash::answerFinish))))
+}
+
+theorem{
+  name: inv001Holds,
+  parameters: [request : RoadRash::Request],
+  statement: ((breaksInv001 request) = false),
+  proof: linear_arithmetic{
+    definitions: [
+      RoadRash::answerFinish,
+      RoadRash::answerRace,
+      RoadRash::answerRecover,
+      RoadRash::bikeIntact,
+      RoadRash::bikeWrecked,
+      RoadRash::judge,
+      RoadRash::lineCrossed,
+      RoadRash::lineOpen,
+      RoadRash::rule1,
+      RoadRash::rule2,
+      breaksInv001
+    ]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksInv002,
+  parameters: [request : RoadRash::Request],
+  result: Bool,
+  body: ((((((project request line) <? 2) && ((project request bike) <? 2)) && ((project request line) =? (RoadRash::lineOpen))) && ((project request bike) =? (RoadRash::bikeWrecked))) && (not ((RoadRash::judge request) =? (RoadRash::answerRecover))))
+}
+
+theorem{
+  name: inv002Holds,
+  parameters: [request : RoadRash::Request],
+  statement: ((breaksInv002 request) = false),
+  proof: linear_arithmetic{
+    definitions: [
+      RoadRash::answerFinish,
+      RoadRash::answerRace,
+      RoadRash::answerRecover,
+      RoadRash::bikeIntact,
+      RoadRash::bikeWrecked,
+      RoadRash::judge,
+      RoadRash::lineCrossed,
+      RoadRash::lineOpen,
+      RoadRash::rule1,
+      RoadRash::rule2,
+      breaksInv002
+    ]
+  },
+  axioms: [Quot.sound, propext]
+}
+\end{semanticmodule}
+\end{lexlean}

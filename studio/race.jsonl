@@ -1,0 +1,4 @@
+{"id":"REQ-RR-PLAY","stakeholder":"R4-Laboratories","statement":"Race motorcycles through traffic with side contact, crash recovery and ranked finishes in practice and browser-hosted multiplayer.","evidence":{"identity":{"agent":"UOR-RoadRash","artifact":"model/race.prompt.json"}}}
+{"id":"REQ-RR-GRAPHICS","stakeholder":"R4-Laboratories","statement":"The game prism carries the Verdant renderer and engine prism. vTensor sizes color planes and vRAM selects their storage before GPU upload.","evidence":{"identity":{"agent":"UOR-RoadRash","artifact":"hardware/src/lib.rs"}}}
+{"construct":"RoadRash.Race","req":"REQ-RR-PLAY"}
+{"construct":"RoadRash.Graphics","req":"REQ-RR-GRAPHICS"}

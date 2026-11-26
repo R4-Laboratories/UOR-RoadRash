@@ -1,0 +1,45 @@
+{
+  "verdant-engine": {
+    "repository": "https://github.com/afflom/verdant-engine.git",
+    "commit": "9d22f5ac364db8352d12434e1c9c3dbed65ac6c9",
+    "prism_url": "https://afflom.github.io/verdant-engine/app.holo",
+    "prism_sha256": "c60f07c55775c0a10a38473e9f446698b331d8f744a69fc91b3e4cb4bee23237"
+  },
+  "verdant-studio": {
+    "repository": "https://github.com/afflom/verdant-studio.git",
+    "commit": "ea499c89d934ae278bb3154ca1de5181f3a181d1"
+  },
+  "vTensor": {
+    "repository": "https://github.com/afflom/vTensor.git",
+    "commit": "280a1a43a856928c729d0abe1a3373b3ac3b4c75"
+  },
+  "vRAM": {
+    "repository": "https://github.com/afflom/vRAM.git",
+    "commit": "f3a121d091a827fc9e0d6b6cae25d840847ce90d"
+  },
+  "prism-devrel": {
+    "repository": "https://github.com/afflom/prism-devrel.git",
+    "commit": "ea4a122bb6ea30a4283852b112131b6940d76c6d"
+  },
+  "uor-cs1.618": {
+    "repository": "https://github.com/R4-Laboratories/uor-cs1.618.git",
+    "commit": "c64f8f96495ff1578fc70e913576667b9de5d88f"
+  },
+  "UORust": {
+    "repository": "https://github.com/afflom/UORust.git",
+    "commit": "a784e7e204a1c13108391c834f77221ecbe3c35c",
+    "release": "v0.4.0",
+    "linux_x86_64_archive_sha256": "36d1114be163e759b33ee52829c7341c6e8f565132a7e7bebd7c12348aca0bf8"
+  },
+  "prismpm": {
+    "repository": "https://github.com/UOR-Foundation/PrismPM",
+    "npm": "prism-code@0.11.5",
+    "integrity": "sha512-OJqqj3HCh6mBziGIElL3XwUExi+OjihU7CIPzr/f/TPTp4ouXGiUuyJgGSdcwhhoJrtFxj8XdAa22dinUjp5yw=="
+  },
+  "lexlean": {
+    "repository": "https://github.com/UOR-Foundation/LexLean",
+    "compiler_semantics": "4b3ed2378d6c43bb32a41d466cf140337e8b1cedc5e1f345aaf3395f488f63a9",
+    "lean": "4.32.2",
+    "delivered_by": "prism-code@0.11.5"
+  }
+}

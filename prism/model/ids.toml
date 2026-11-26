@@ -1,0 +1,64 @@
+# model/ids.toml --- the conformance ID register.
+#
+# Every ID this repository claims, in one place, so that nothing is referenced
+# without being defined. `CONFORMANCE.md` is generated from this file. A test
+# whose name ends in an ID not listed here fails `check-model`, and an ID listed
+# here with no scenario and no test fails it too (CM-02).
+#
+# `level` is the honesty level (R2):
+#   some-true  a fact reproduced from an authority; not established here
+#   build      constructed here and validated against its oracle
+#   open       measured and reported, never asserted
+#
+# Every row here has a scenario in `features/suites/` and a test whose name ends
+# in the ID, lowercased with underscores (R3, CM-02). There is no "pending"
+# state: a capability that is not built does not get a row, and every row in this
+# file is built.
+#
+# The first row is the template's own Prism application in `app/` (TC-01).
+# A capability starts with a row here; `just new-capability` writes the row,
+# its scenario and its failing test in the order `AGENTS.md` sets out.
+
+spec = "template/2"
+
+[[id]]
+id = "RR-01"
+level = "build"
+suite = "road_rash"
+statement = "The app always answers finish when line is crossed"
+theorems = ["RoadRashProofs.inv001Holds"]
+
+[[id]]
+id = "RR-02"
+level = "build"
+suite = "road_rash"
+statement = "The app always answers recover when line is open and bike is wrecked"
+theorems = ["RoadRashProofs.inv002Holds"]
+
+[[id]]
+id = "RR-03"
+level = "build"
+suite = "road_rash"
+statement = "The architecture description declares every stakeholder, concern, component, edge, viewpoint and view it references"
+theorems = ["Architecture.architectureDescriptionHolds"]
+
+[[id]]
+id = "RR-04"
+level = "build"
+suite = "road_rash"
+statement = "The ISO/IEC 25010:2023 quality model declares all 9 characteristics and 40 subcharacteristics, states each subcharacteristic by a requirement or lists it open, and every parent it names is declared"
+theorems = ["Quality.qualityModelHolds"]
+
+[[id]]
+id = "RR-05"
+level = "build"
+suite = "road_rash"
+statement = "Every STRIDE category each component and data flow is open to is answered by a threat or stated open, and no other pair is stated open"
+theorems = ["Security.strideEnumerated"]
+
+[[id]]
+id = "RR-06"
+level = "build"
+suite = "road_rash"
+statement = "Every compliance obligation is numbered in order and names its evidence"
+theorems = ["Compliance.everyObligationEvidenced"]

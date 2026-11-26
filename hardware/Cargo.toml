@@ -1,0 +1,13 @@
+[package]
+name = "roadrash-hardware"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+description = "Mesh color tensor layout and page representation for the Verdant renderer"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+vtensor_layout = { path = "../vendor/vtensor_layout", version = "=0.1.0" }
+vram_representation = { path = "../vendor/vram_representation", version = "=0.1.0" }

@@ -1,0 +1,90 @@
+{
+  "name": "UOR-RoadRash",
+  "shortName": "UOR-RoadRash",
+  "live": "https://r4-laboratories.github.io/UOR-RoadRash/",
+  "purpose": "Resolve a rider crossing the line, exhausting bike integrity, or staying on course. Send line or bike, separated by spaces; it answers race, recover or finish, and invalid request for anything else.",
+  "inputLabel": "Request: line bike",
+  "placeholder": "open intact",
+  "submitLabel": "Decide",
+  "outputLabel": "Answer",
+  "answers": {
+    "positive": [
+      "race"
+    ],
+    "negative": [
+      "recover",
+      "finish"
+    ],
+    "refusal": "invalid request"
+  },
+  "promise": {
+    "headline": "Says conformant exactly when every policy file matches its lock.",
+    "detail": "Each of the six universal policy files is compared with the digest the lock records, and any file that drifted is named."
+  },
+  "claim": "RR-01: the app always answers finish when line is crossed. RR-02: the app always answers recover when line is open and bike is wrecked.",
+  "proposition": {
+    "name": "judge",
+    "text": "judge request :=\n  line is crossed → finish\n  bike is wrecked → recover\n  otherwise → race",
+    "plain": "Resolve a rider crossing the line, exhausting bike integrity, or staying on course."
+  },
+  "theorems": [
+    {
+      "name": "inv001Holds",
+      "statement": "no request meets breaksInv001: the app always answers finish when line is crossed",
+      "how": "Proved by linear arithmetic, checked by the Lean kernel on the UOR MCP server and again by prismpm verify in CI",
+      "where": "app/src/RoadRashProofs.lex.tex"
+    },
+    {
+      "name": "inv002Holds",
+      "statement": "no request meets breaksInv002: the app always answers recover when line is open and bike is wrecked",
+      "how": "Proved by linear arithmetic, checked by the Lean kernel on the UOR MCP server and again by prismpm verify in CI",
+      "where": "app/src/RoadRashProofs.lex.tex"
+    }
+  ],
+  "pinned": [
+    {
+      "name": "road_rash_rr_01",
+      "what": "RR-01's condition and the theorem that no request meets it. A string-matching test, not a theorem: a planted defect fails it.",
+      "where": "crates/conformance/tests/road_rash.rs"
+    },
+    {
+      "name": "road_rash_rr_02",
+      "what": "RR-02's condition and the theorem that no request meets it. A string-matching test, not a theorem: a planted defect fails it.",
+      "where": "crates/conformance/tests/road_rash.rs"
+    }
+  ],
+  "trusted": [
+    {
+      "name": "SDK image",
+      "value": "the digest prismpm.lock pins; see the bootstrap workflow's log"
+    },
+    {
+      "name": "Lean toolchain",
+      "value": "leanprover/lean4:v4.32.1"
+    },
+    {
+      "name": "LexLean compiler semantics",
+      "value": "5262e5b4c8b5668ae7066ad686757a6bb7f80c941d515fb9d586894fbc7de69a"
+    },
+    {
+      "name": "prism-code runtime, vendored",
+      "value": "0.2.0, see try/vendor/prism-code/VENDOR.md"
+    },
+    {
+      "name": "Your browser",
+      "value": "runs the WebAssembly guest and this page"
+    }
+  ],
+  "attestations": {
+    "proof": {
+      "id": "not recorded: the proof ran in the SDK image, not on the UOR MCP server",
+      "url": "https://github.com/R4-Laboratories/UOR-RoadRash/actions/workflows/bootstrap.yml"
+    },
+    "build": {
+      "id": "printed by prismpm verify in every pages run",
+      "url": "https://github.com/R4-Laboratories/UOR-RoadRash/actions/workflows/pages.yml"
+    }
+  },
+  "repository": "https://github.com/R4-Laboratories/UOR-RoadRash",
+  "report": "https://github.com/R4-Laboratories/UOR-RoadRash/blob/main/TEMPLATE-VERIFICATION.md"
+}

@@ -1,0 +1,6 @@
+name = "PrismRoadRash"
+version = "0.1.0"
+defaultTargets = ["PrismRoadRash"]
+
+[[lean_lib]]
+name = "PrismRoadRash"
