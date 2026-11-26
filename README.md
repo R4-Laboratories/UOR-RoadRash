@@ -2,6 +2,8 @@
 
 [Play UOR-RoadRash on GitHub Pages](https://r4-laboratories.github.io/UOR-RoadRash/) · [Download the game prism](https://r4-laboratories.github.io/UOR-RoadRash/app.holo)
 
+[Download the standalone web edition](https://r4-laboratories.github.io/UOR-RoadRash/downloads/v1.0.0/UOR-RoadRash-web.zip) · [Release checksums](downloads/v1.0.0/SHA256SUMS)
+
 An original eight-rider motorcycle combat racer inspired by the playstyle of Road Rash 3. Ride Saltline Pass, Breaker Coast or Blackpine Run, dodge two-way traffic, hit a rival alongside your bike, use nitro on the straights and escape a motorcycle patrol. Wipeouts cost time. A nearby patrol adds a fine. Finishing earns persistent local credits toward two faster bikes.
 
 ## Race with friends
@@ -32,6 +34,7 @@ npm test
 npx playwright install chromium
 npm run test:browser  # two Chromium sessions, WebRTC, separate rider inputs
 npm run build         # bundle, build the portable game, reprove it and update Pages
+python3 scripts/package.py  # reproduce the versioned static download
 ```
 
 The static distribution is in `dist/` after a build. This repository also publishes directly from the root of `main` using GitHub Pages. The root entry loads the checked-in `site/` bundle. Commit the root entry, `app.holo`, and regenerated `site/` together. The game host accepts `HOST` and `PORT` and can serve a supplied archive with `npm run prism:play -- path/to/game.holo`. Place an HTTPS proxy in front of an internet-facing host.
