@@ -4,7 +4,7 @@ import {execFileSync} from 'node:child_process';
 import {mkdtemp,cp,readFile,writeFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
-const root=process.cwd(), view='prism/app/view', dist='dist';
+const view='prism/app/view', dist='dist';
 await build();
 const html=await readFile(dist+'/index.html','utf8');
 await rm(view,{recursive:true,force:true});

@@ -10,7 +10,9 @@ The game uses the upstream PrismPM runtime and an authored Verdant view. `npm ru
 | Verdant Studio | Its certified Rust CLI admitted REQ-RR-PLAY, REQ-RR-GRAPHICS, RoadRash.Race and RoadRash.Graphics in a game-specific working copy. The Studio check reported `admitted: constructs`. |
 | UORust | Release v0.4.0 projected the hardware workspace and checked the projection against source. Its frontier reports two functions outside the lift and seven admission refusals. |
 | Game and hardware checks | Eight AI riders finished each course. Tests exercise hit direction, collisions, patrol fines, recovery, finish priority, all three color-page formats and exact contents of the nested game assets. |
-| Browser multiplayer | Two independent Chromium sessions joined by invite, applied separate inputs to the host simulation, and saw host departure. Tested local PeerServer, public PeerJS Cloud signaling and the game-specific Prism host. |
+| Browser multiplayer | Two independent Chromium sessions joined by invite, applied separate inputs to the host simulation, and saw host departure. Tested the public GitHub Pages game with PeerJS Cloud, a local PeerServer, and the game-specific Prism host. |
+
+A clean shallow checkout using npm ci reproduced the same released archive byte for byte. The archive downloaded from the public Pages URL matched the local SHA-256.
 
 ## Reproduce
 
